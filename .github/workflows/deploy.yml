@@ -1,4 +1,4 @@
-name: React Build Test
+name: Deploy React App to Namecheap
 
 on:
   push:
@@ -9,8 +9,12 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: todo-production
+  cancel-in-progress: false
+
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -28,5 +32,33 @@ jobs:
       - name: Build React application
         run: npm run build
 
-      - name: Verify build files
-        run: ls -la dist/
+      - name: Verify build
+        run: test -f dist/index.html
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy to Namecheap
+        env:
+          HOST: ${{ secrets.SSH_HOST }}
+          USER: ${{ secrets.SSH_USER }}
+          PORT: ${{ secrets.SSH_PORT }}
+          TARGET: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          test -n "$HOST"
+          test -n "$USER"
+          test -n "$PORT"
+          test "$TARGET" = "/home/hamzqswf/todo.hamzaabro.com/"
+
+          rsync -avz \
+            -e "ssh -i ~/.ssh/deploy_key -p $PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" \
+            dist/ "$USER@$HOST:$TARGET/"
