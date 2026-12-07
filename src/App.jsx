@@ -163,7 +163,7 @@ function App() {
       <section className="workspace" aria-labelledby="page-title">
         <div className="intro">
           <div>
-            <p className="eyebrow">YOUR SPACE, YOUR PACE</p>
+            <p className="eyebrow">My First Automated Deployment</p>
             <h1 id="page-title">Make room for<br className="mobile-break" /> what matters.</h1>
             <p className="intro-copy">A little progress adds up. What’s on your mind?</p>
           </div>
