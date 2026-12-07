@@ -164,7 +164,7 @@ function App() {
         <div className="intro">
           <div>
             <p className="eyebrow">My First Automated Deployment</p>
-            <h1 id="page-title">Sex room for<br className="mobile-break" /> what matters.</h1>
+            <h1 id="page-title">Make room for<br className="mobile-break" /> what matters.</h1>
             <p className="intro-copy">A little progress adds up. What’s on your mind?</p>
           </div>
           <div className="daily-note" aria-label="A gentle reminder">
