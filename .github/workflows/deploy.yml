@@ -1,0 +1,24 @@
+name: My First GitHub Action
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hello World
+        run: echo "My first GitHub Action is working!"
+
+      - name: Check operating system
+        run: uname -a
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: List project files
+        run: ls -la
