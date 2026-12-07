@@ -1,4 +1,4 @@
-name: My First GitHub Action
+name: React Build Test
 
 on:
   push:
@@ -6,19 +6,27 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Hello World
-        run: echo "My first GitHub Action is working!"
-
-      - name: Check operating system
-        run: uname -a
-
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: List project files
-        run: ls -la
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build React application
+        run: npm run build
+
+      - name: Verify build files
+        run: ls -la dist/
